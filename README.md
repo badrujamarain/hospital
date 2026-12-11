@@ -2,7 +2,7 @@
 
 This is the published frontend for my CN5006 hospital patient management coursework project. I built it to make the patient tasks and reports easy to navigate on desktop and mobile.
 
-[GitHub Pages demo](https://badrujamarain.github.io/cn5006-hospital/) · [Vercel demo](https://badrujama-hospital.vercel.app/)
+[GitHub Pages demo](https://badrujamarain.github.io/hospital/) · [Vercel demo](https://badrujama-hospital.vercel.app/)
 
 ## What you can explore
 
