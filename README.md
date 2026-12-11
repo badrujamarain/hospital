@@ -2,15 +2,15 @@
 
 This is the published frontend for my CN5006 hospital patient management coursework project. I built it to make the patient tasks and reports easy to navigate on desktop and mobile.
 
-[Open the live website](https://badrujamarain.github.io/cn5006-hospital/)
+[GitHub Pages demo](https://badrujamarain.github.io/cn5006-hospital/) · [Vercel demo](https://badrujama-hospital.vercel.app/)
 
 ## What you can explore
 
 - Patient forms for adding, updating and deleting records
 - Department summary and statistics views
 - Length of stay and treatment cost views
-- Responsive navigation and a light theme
+- Responsive navigation and light and dark themes
 
 ## About the live demo
 
-GitHub Pages hosts the frontend only. The patient data features need a hosted backend API and database before they can work online. This repository currently contains the built website, not the full application source or hospital dataset.
+Both live sites connect to the same Express API on Vercel and share a MongoDB Atlas database. The demo was seeded from the coursework CSV with 500 patient records across 15 departments. This repository contains the built frontend.
