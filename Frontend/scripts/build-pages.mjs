@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, readFileSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -20,18 +20,19 @@ if (!script || !stylesheet) throw new Error("Expected Vite assets were not found
 
 const js = readFileSync(join(dist, "assets", script[1]), "utf8");
 let css = readFileSync(join(dist, "assets", stylesheet[1]), "utf8");
-const image = readFileSync(join(dist, "images/woman-clinician-hero.png"));
-css = css.replace(
-  "url(../images/woman-clinician-hero.png)",
-  `url(data:image/png;base64,${image.toString("base64")})`
-);
-if (css.includes("../images/woman-clinician-hero.png")) {
-  throw new Error("The hero image was not embedded.");
+// Keep the photo out of the CSS variable. Large data URLs can invalidate it.
+// GitHub Pages serves the tracked image directly from the repo root.
+const image = "images/woman-clinician-hero.png";
+const publicImage = `Frontend/public/${image}`;
+css = css.replace(`url(../${image})`, `url(./${publicImage})`);
+if (!css.includes(`url(./${publicImage})`)) {
+  throw new Error("Expected hero image URL in the Vite stylesheet.");
 }
 
 html = html.replace(script[0], () => `<script type="module">${js.replace(/<\/script/gi, "<\\/script")}</script>`);
 html = html.replace(stylesheet[0], () => `<style>${css}</style>`);
 const output = join(frontend, "pages-dist");
-mkdirSync(output, { recursive: true });
+mkdirSync(dirname(join(output, publicImage)), { recursive: true });
+copyFileSync(join(dist, image), join(output, publicImage));
 writeFileSync(join(output, "index.html"), html);
 console.log(`GitHub Pages file ready: ${join(output, "index.html")}`);

@@ -26,31 +26,31 @@ const tasks = [
   [
     "/add",
     "Add patient",
-    "Enter a new patient record using the required hospital fields.",
+    "Create a record with a unique patient ID. Please use fictional data only.",
     "+",
   ],
   [
     "/update",
     "Update patient",
-    "Find a patient by ID and update their record.",
+    "Find a patient by ID and edit their details.",
     "✎",
   ],
   [
     "/delete",
     "Delete patient",
-    "Delete records using a city and patient status.",
+    "Delete one record by matching the city and patient status.",
     "×",
   ],
   [
     "/summary",
     "Department summary",
-    "View total treatment cost and average length of stay.",
+    "Check total treatment costs and the average stay for one department.",
     "∑",
   ],
   [
     "/stay",
     "Length of stay",
-    "Find patients whose stay exceeds a selected value.",
+    "Find up to 10 patients who stayed longer than the number of days you enter.",
     <svg
       viewBox="0 0 48 48"
       fill="none"
@@ -66,7 +66,7 @@ const tasks = [
   [
     "/cost",
     "Treatment cost",
-    "Explore patient records by department treatment cost.",
+    "See all patients in a department if its average treatment cost exceeds your limit.",
     "£",
   ],
 ];
@@ -76,19 +76,20 @@ function Home() {
     <>
       <section className="home-hero">
         <div className="hero-content">
-          <h2>Trust Us &amp; Make Things Well Again.</h2>
+          <h2>Hospital Patient Management</h2>
+          <p>Manage patient records and compare stays and treatment costs across 15 departments.</p>
           <NavLink className="hero-button" to="/add">
             <span className="hero-button-icon" aria-hidden="true">
               +
             </span>
-            <span>MAKE APPOINTMENT</span>
+            <span>ADD PATIENT</span>
           </NavLink>
         </div>
       </section>
       <section className="home-tasks" aria-labelledby="home-tasks-title">
         <div className="home-tasks-heading">
-          <p>Explore the application</p>
-          <h2 id="home-tasks-title">Patient management and reports</h2>
+          <p>CN5006 coursework</p>
+          <h2 id="home-tasks-title">Patient records and reports</h2>
           <span aria-hidden="true" />
         </div>
         <div className="task-grid">
