@@ -1,0 +1,37 @@
+import { spawnSync } from "node:child_process";
+import { readFileSync, mkdirSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const frontend = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const vite = join(frontend, "node_modules/vite/bin/vite.js");
+const build = spawnSync(process.execPath, [vite, "build", "--base=./"], {
+  cwd: frontend,
+  env: { ...process.env, VITE_PAGES_STATIC: "true" },
+  stdio: "inherit",
+});
+if (build.status !== 0) process.exit(build.status || 1);
+
+const dist = join(frontend, "dist");
+let html = readFileSync(join(dist, "index.html"), "utf8");
+const script = html.match(/<script[^>]+src="\.\/assets\/([^"]+)"[^>]*><\/script>/);
+const stylesheet = html.match(/<link[^>]+href="\.\/assets\/([^"]+)"[^>]*>/);
+if (!script || !stylesheet) throw new Error("Expected Vite assets were not found.");
+
+const js = readFileSync(join(dist, "assets", script[1]), "utf8");
+let css = readFileSync(join(dist, "assets", stylesheet[1]), "utf8");
+const image = readFileSync(join(dist, "images/woman-clinician-hero.png"));
+css = css.replace(
+  "url(../images/woman-clinician-hero.png)",
+  `url(data:image/png;base64,${image.toString("base64")})`
+);
+if (css.includes("../images/woman-clinician-hero.png")) {
+  throw new Error("The hero image was not embedded.");
+}
+
+html = html.replace(script[0], () => `<script type="module">${js.replace(/<\/script/gi, "<\\/script")}</script>`);
+html = html.replace(stylesheet[0], () => `<style>${css}</style>`);
+const output = join(frontend, "pages-dist");
+mkdirSync(output, { recursive: true });
+writeFileSync(join(output, "index.html"), html);
+console.log(`GitHub Pages file ready: ${join(output, "index.html")}`);
